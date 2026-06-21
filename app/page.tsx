@@ -1,49 +1,43 @@
-export default function Home() {
+import Link from "next/link";
+
+export default function HomePage() {
   return (
-    <main className="ai-page">
-      <section className="hero-card">
-        <div className="robot-icon">🤖</div>
-
-        <p className="badge">AI Quiz System</p>
-
-        <h1>AI 智慧測驗系統</h1>
-
-        <p className="hero-text">
-          讓老師建立題目，學生線上作答，系統自動批改並產生學習回饋。
+    <main className="site-shell">
+      <section className="hero-panel">
+        <div className="badge-clue">CASE FILE / AI QUIZ SYSTEM</div>
+        <h1 className="title-main">AI 智慧測驗系統</h1>
+        <p className="title-sub">
+          在昏黃路燈與雨夜街道的氛圍中，展開一場知識推理。
+          老師建立題目，學生進行作答，AI 自動判斷答案、給分並提供回饋，
+          讓每一次作答都像一次偵探破案。
         </p>
 
-        <div className="button-group">
-          <a href="/student" className="ai-button primary">
-            學生開始測驗
-          </a>
-
-          <a href="/teacher" className="ai-button">
-            老師管理題目
-          </a>
-
-          <a href="/records" className="ai-button">
-            查看作答紀錄
-          </a>
+        <div className="btn-row">
+          <Link href="/student" className="btn-detective">學生開始測驗</Link>
+          <Link href="/teacher" className="btn-detective">老師管理題目</Link>
+          <Link href="/records" className="btn-detective">查看作答紀錄</Link>
         </div>
       </section>
 
-      <section className="feature-grid">
-        <div className="feature-card">
-          <div className="feature-icon">🧠</div>
-          <h2>AI 自動批改</h2>
-          <p>依照學生答案中的關鍵概念，自動給出分數與回饋。</p>
-        </div>
+      <div className="divider" />
 
-        <div className="feature-card">
-          <div className="feature-icon">📚</div>
-          <h2>老師出題</h2>
-          <p>老師可以新增、查看與刪除測驗題目。</p>
-        </div>
+      <section>
+        <h2 className="section-title">案件特色</h2>
+        <div className="card-grid">
+          <div className="paper-card">
+            <h3>🕯 AI 自動批改</h3>
+            <p>像偵探分析線索一樣，系統會比對學生答案、給出分數與建議。</p>
+          </div>
 
-        <div className="feature-card">
-          <div className="feature-icon">📊</div>
-          <h2>學習紀錄</h2>
-          <p>學生作答後，紀錄會存進 Supabase 資料庫。</p>
+          <div className="paper-card">
+            <h3>🧾 老師出題</h3>
+            <p>老師可以像建立案件一樣新增題目，整理題庫並管理內容。</p>
+          </div>
+
+          <div className="paper-card">
+            <h3>🔍 學習紀錄</h3>
+            <p>每次作答都會留下紀錄，形成完整的學習線索與回饋報告。</p>
+          </div>
         </div>
       </section>
     </main>

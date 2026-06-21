@@ -63,48 +63,47 @@ export default function StudentPage() {
       return;
     }
 
-    let score = 60;
-let aiFeedback = "你的答案已收到。";
+    setMessage("AI 批改中，請稍候...");
 
-if (answer.includes("花蜜")) {
-  score += 15;
-  aiFeedback += " 有提到花蜜，方向正確。";
-}
+    const gradeResponse = await fetch("/api/grade", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        questionTitle: selectedQuestion.title,
+        questionContent: selectedQuestion.content,
+        studentAnswer: answer,
+      }),
+    });
 
-if (answer.includes("傳粉") || answer.includes("授粉")) {
-  score += 15;
-  aiFeedback += " 有提到傳粉或授粉，內容更完整。";
-}
+    const gradeResult = await gradeResponse.json();
 
-if (answer.includes("幫助植物") || answer.includes("幫助花")) {
-  score += 10;
-  aiFeedback += " 有說明蜜蜂與植物之間的關係。";
-}
+    if (!gradeResponse.ok) {
+      setMessage("AI 批改失敗：" + gradeResult.error);
+      return;
+    }
 
-if (answer.length < 10) {
-  score = 40;
-  aiFeedback = "答案太短，建議補充原因與例子。";
-}
+    const finalFeedback =
+      gradeResult.feedback + " 建議：" + gradeResult.suggestion;
 
-if (score > 100) {
-  score = 100;
-}
+    const { error } = await supabase.from("answers").insert([
+      {
+        student_name: studentName,
+        question_title: selectedQuestion.title,
+        answer: answer,
+        score: gradeResult.score,
+        feedback: finalFeedback,
+        ai_answer: gradeResult.aiAnswer,
+      },
+    ]);
 
-const { error } = await supabase.from("answers").insert([
-  {
-    student_name: studentName,
-    question_title: selectedQuestion.title,
-    answer: answer,
-    score: score,
-    feedback: aiFeedback,
-  },
-]);
     if (error) {
       setMessage("資料儲存失敗：" + error.message);
       return;
     }
 
-    setMessage("答案已送出！資料已成功存進 Supabase。");
+    setMessage("答案已送出！AI 已完成批改並給分。");
     setStudentName("");
     setAnswer("");
   }
@@ -113,7 +112,7 @@ const { error } = await supabase.from("answers").insert([
     <main style={{ padding: "40px", fontFamily: "Arial" }}>
       <h1>學生測驗頁</h1>
 
-      <p>請選擇題目，輸入姓名後作答。</p>
+      <p>請選擇題目，輸入姓名後作答，系統會使用 AI 自動批改。</p>
 
       <hr />
 
@@ -163,6 +162,7 @@ const { error } = await supabase.from("answers").insert([
             border: "1px solid #999",
             borderRadius: "8px",
             backgroundColor: "#f8f8f8",
+            color: "#111827",
             marginBottom: "20px",
           }}
         >
@@ -200,7 +200,7 @@ const { error } = await supabase.from("answers").insert([
           marginRight: "12px",
         }}
       >
-        送出答案
+        送出答案並 AI 批改
       </button>
 
       <button
@@ -228,6 +228,7 @@ const { error } = await supabase.from("answers").insert([
             border: "1px solid #999",
             borderRadius: "8px",
             backgroundColor: "#f5f5f5",
+            color: "#111827",
             fontSize: "18px",
           }}
         >

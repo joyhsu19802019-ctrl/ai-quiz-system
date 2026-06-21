@@ -85,7 +85,7 @@ export default function TeacherPage() {
   }
 
   return (
-    <main style={{ padding: "40px", fontFamily: "Arial" }}>
+   <main className="site-shell">
       <h1>老師管理頁</h1>
 
       <p>老師可以在這裡新增、查看與刪除測驗題目。</p>
@@ -168,19 +168,10 @@ export default function TeacherPage() {
       </a>
 
       {message && (
-        <div
-          style={{
-            marginTop: "30px",
-            padding: "20px",
-            border: "1px solid #999",
-            borderRadius: "8px",
-            backgroundColor: "#f5f5f5",
-            fontSize: "18px",
-          }}
-        >
-          {message}
-        </div>
-      )}
+  <div className="message-box">
+    ✅ {message}
+  </div>
+)}
 
       <hr style={{ marginTop: "40px" }} />
 
